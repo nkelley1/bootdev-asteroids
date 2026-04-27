@@ -18,7 +18,13 @@ def main():
     game_clock = pygame.time.Clock()
     dt = 0
 
+    # Initialize groups
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
+
     # Player Sprite Handler
+    Player.containers = (updatable, drawable)
     player = Player(x=SCREEN_WIDTH / 2, y=SCREEN_HEIGHT / 2)
 
     # game loop
@@ -39,9 +45,13 @@ def main():
         # screen handling
         screen.fill("black")
 
-        # player handling
-        player.draw(screen)
-        player.update(dt)
+        # updatable handling
+        for object in updatable:
+            object.update(dt)
+        
+        # drawable handling
+        for object in drawable:
+            object.draw(screen)
 
         # screen handling
         pygame.display.flip()

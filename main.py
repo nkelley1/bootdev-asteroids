@@ -41,6 +41,7 @@ def main():
 
         # player handling
         player.draw(screen)
+        player.update(dt)
 
         # screen handling
         pygame.display.flip()

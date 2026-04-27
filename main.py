@@ -1,21 +1,48 @@
 import pygame
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from logger import log_state
+from player import Player
+from circleshape import CircleShape
 
 
 def main():
-    print(
-        f"Starting Asteroids with pygame version: {pygame.version.ver}\nScreen width: {SCREEN_WIDTH}\nScreen height: {SCREEN_HEIGHT}"
-    )
+    # print(
+    #     f"Starting Asteroids with pygame version: {pygame.version.ver}\nScreen width: {SCREEN_WIDTH}\nScreen height: {SCREEN_HEIGHT}"
+    # )
+
+    # initialize pygame
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+
+    # FPS handler
+    game_clock = pygame.time.Clock()
+    dt = 0
+
+    # Player Sprite Handler
+    player = Player(x=SCREEN_WIDTH / 2, y=SCREEN_HEIGHT / 2)
+
+    # game loop
     while True:
+        # log handling
         log_state()
+
+        # exit handling
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
             pass
+
+        # tick handling
+        tick_time = game_clock.tick(60)
+        dt = tick_time / 1000
+
+        # screen handling
         screen.fill("black")
+
+        # player handling
+        player.draw(screen)
+
+        # screen handling
         pygame.display.flip()
 
 
